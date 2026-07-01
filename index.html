@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> د. أحمد مسعد عز</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area" id="secret-logo" style="cursor: pointer;">
+                <div class="logo-icon-wrap animate-pulse">
+                    <i class="fas fa-tooth tooth-logo"></i>
+                </div>
+                <div>
+                    <h1 id="txt-logo-title" class="logo-title">دكتور<span class="text-primary">احمد مسعد عز </span></h1>
+                    <p id="txt-logo-sub" class="logo-sub">اخصائي طب وجراحة الفم والاسنان</p>
+                    
+                    <div class="header-social-links">
+                        <a href="https://www.facebook.com/share/1BTyRUPrk1/?mibextid=wwXIfr" target="_blank" title="فيسبوك" class="social-icon fb"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/201067292049" target="_blank" title="واتساب" class="social-icon wa"><i class="fab fa-whatsapp"></i></a>
+                        <a href="tel:+201152212665" title="إتصال هاتفي" class="social-icon ph"><i class="fas fa-phone-alt"></i></a>
+                        <a href="https://www.tiktok.com/@ahmedezz258?_r=1&_t=ZS-97d8s4vMHvY" target="_blank" title="تيك توك" class="social-icon tt"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-controls">
+                <button id="btn-theme-toggle" class="control-btn" title="تغيير المظهر"><i class="fas fa-moon"></i></button>
+                <button id="btn-lang-toggle" class="control-btn"><i class="fas fa-globe"></i> <span class="lang-text">English</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="client-view" class="main-content fade-in">
+        <section class="hero-split-container">
+            <div class="booking-side-layout">
+                <div class="card-header-split">
+                    <i class="fas fa-notes-medical header-icon-split animate-bounce-slow"></i>
+                    <div>
+                        <h3 id="title-book">حجز موعد جديد سريع 🦷</h3>
+                        <p id="sub-book">قم بملء البيانات لتأكيد حجزك فورياً بالسيستم</p>
+                    </div>
+                </div>
+
+                <form id="booking-form" class="booking-form-split">
+                    <div class="form-group-split">
+                        <label id="lbl-name" for="patient-name"><i class="fas fa-user-injured"></i> اسم المريض ثلاثي:</label>
+                        <input type="text" id="patient-name" required placeholder="أدخل الاسم ثلاثي كاملاً">
+                    </div>
+
+                    <div class="form-group-split">
+                        <label id="lbl-phone" for="patient-phone"><i class="fas fa-phone-alt"></i> رقم الواتساب (بالصيغة الدولية):</label>
+                        <input type="tel" id="patient-phone" required placeholder="مثال: 201067292049">
+                    </div>
+
+                    <div class="form-group-split">
+                        <label id="lbl-service" for="patient-service"><i class="fas fa-drilling-medical"></i> الخدمة المطلوبة:</label>
+                        <select id="patient-service" required>
+                            <option id="opt-service-placeholder" value="" disabled selected>اختر الخدمة...</option>
+                            <option value="كشف وفحص دوري">كشف وفحص دوري 🔍</option>
+                            <option value="حشو أسنان وعلاج عصب">حشو أسنان وعلاج عصب 🦷</option>
+                            <option value="تنظيف لثة وإزالة جير">تنظيف لثة وإزالة جير ✨</option>
+                            <option value="جراحة وقلع أسنان">جراحة وقلع أسنان 🩻</option>
+                            <option value="تركيبات وتقويم أسنان">تركيبات وتقويم أسنان 💎</option>
+                            <option value="طب أسنان الأطفال">طب أسنان الأطفال 👶</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row-split">
+                        <div class="form-group-split">
+                            <label id="lbl-date" for="booking-date"><i class="far fa-calendar-alt"></i> تاريخ الحجز:</label>
+                            <input type="date" id="booking-date" required>
+                        </div>
+                        <div class="form-group-split">
+                            <label id="lbl-time" for="booking-time"><i class="far fa-clock"></i> التوقيت المتاح:</label>
+                            <select id="booking-time" required disabled>
+                                <option id="opt-time-placeholder" value="" disabled selected>اختر التاريخ أولاً...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="suggestion-box" class="suggestion-box hidden slide-down">
+                        <p id="txt-suggest-title"><i class="fas fa-lightbulb text-warning"></i> الموعد غير متاح. نقترح عليك هذه المواعيد البديلة:</p>
+                        <div id="suggestion-slots" class="suggestion-slots"></div>
+                    </div>
+
+                    <button type="submit" id="btn-confirm-book" class="btn-primary-split animate-pulse-hover">
+                        <i class="far fa-check-circle"></i> تأكيد الموعد وحفظه بالسيستم 🚀
+                    </button>
+                </form>
+            </div>
+
+            <div class="image-side-layout">
+                <div class="doctor-3d-frame">
+                    <img src="WhatsApp Image 2026-06-30 at 5.16.02 AM.jpeg" alt="3D Doctor أحمد مسعد" class="doctor-3d-render">
+                </div>
+                <div class="floating-hero-badge">
+                    <h4>✨ ابتسامتك هي شغفنا الأول</h4>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="doctor-dashboard" class="main-content hidden fade-in">
+        <div class="dash-header">
+            <div>
+                <h2><i class="fas fa-chalkboard-teacher"></i> لوحة تحكم الطبيب المركزية</h2>
+                <p>متابعة وإدارة حجوزات المرضى وتنظيم المواعيد اليومية بدقة</p>
+            </div>
+            <button id="btn-close-dash" class="btn-secondary"><i class="fas fa-sign-out-alt"></i> العودة لواجهة الحجز</button>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon bg-light-blue animate-pulse"><i class="fas fa-calendar-check"></i></div>
+                <div>
+                    <h3 id="stat-count">0</h3>
+                    <p>إجمالي الحجوزات النشطة</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-light-green"><i class="fas fa-calendar-day"></i></div>
+                <div>
+                    <h3 id="stat-today">0</h3>
+                    <p>حجوزات عيادة اليوم</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card table-card">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-user"></i> المريض</th>
+                            <th><i class="fas fa-mobile-alt"></i> رقم الاتصال</th>
+                            <th><i class="fas fa-briefcase-medical"></i> الخدمة المطلوبة</th>
+                            <th><i class="far fa-calendar"></i> التاريخ</th>
+                            <th><i class="far fa-clock"></i> الساعة</th>
+                            <th><i class="fas fa-tools"></i> إجراءات التحكم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-list"></tbody>
+                </table>
+            </div>
+            <div id="empty-state" class="empty-state text-center padding-32">
+                <i class="fas fa-folder-open text-muted size-48"></i>
+                <p class="margin-top-16 text-muted">لا توجد حجوزات مسجلة حالياً في النظام.</p>
+            </div>
+        </div>
+    </main>
+
+    <div class="chatbot-wrapper">
+        <button id="chatbot-toggle-btn" class="chatbot-toggle-btn" title="اسأل المساعد الذكي">
+            <i class="fas fa-comment-medical chat-icon-open"></i>
+            <i class="fas fa-times chat-icon-close hidden"></i>
+            <span class="chat-badge animate-pulse">AI</span>
+        </button>
+
+        <div id="chatbot-container" class="chatbot-container hidden-chat">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="bot-avatar-header animate-pulse"><i class="fas fa-user-md"></i></div>
+                    <div>
+                        <h4 id="txt-bot-name">المساعد الذكي للدكتور أحمد</h4>
+                        <span id="txt-online" class="status-online">متصل الآن بالذكاء الاصطناعي</span>
+                    </div>
+                </div>
+                <button id="btn-reset-chat" class="chat-reset-btn" title="إعادة تهيئة الشات"><i class="fas fa-sync-alt"></i></button>
+            </div>
+            <div id="chatBody" class="chat-body"></div>
+            <div id="quickReplies" class="quick-replies"></div>
+            <div class="chat-footer">
+                <input type="text" id="userInput" placeholder="اكتب سؤالك هنا...">
+                <button id="sendBtn" class="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal-backdrop hidden fade-in">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fas fa-lock-open"></i> التحقق من هوية الطبيب</h3>
+                <button id="btn-login-close" class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group-split">
+                    <label for="doctor-password">أدخل كلمة المرور السرية لفتح اللوحة:</label>
+                    <input type="password" id="doctor-password" placeholder="••••••••">
+                </div>
+                <p id="login-error" class="error-text hidden">⚠️ كلمة المرور خاطئة! يرجى إعادة المحاولة.</p>
+                <button id="btn-login-submit" class="btn-primary margin-top-16" style="background: linear-gradient(135deg, #0284c7, #0369a1) !important; color: white !important; padding: 12px 20px !important; border: none !important; border-radius: 8px !important; width: 100% !important; font-weight: bold !important; cursor: pointer !important; display: block !important; transition: all 0.3s ease !important; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3) !important;">دخول للوحة التحكم</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-notification hidden"></div>
+
+    <div class="bg-dental-elements">
+        <i class="fas fa-tooth element-1"></i>
+        <i class="fas fa-bacteria element-2"></i>
+        <i class="fas fa-kit-medical element-3"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+    <footer class="site-footer">
+        <p class="footer-ar">
+            حقوق النشر ©️ 2026 عيادة الأسنان. جميع الحقوق محفوظة. <br> 
+            هذا الموقع صمم بواسطة البشمهندسة <a href="https://wa.me/201027448398" target="_blank" class="whatsapp-link">علياء مسعد عز</a> اضغط للتواصل
+        </p>
+        <p class="footer-en">
+            ©️ 2026 Dental Clinic. All Rights Reserved. <br> 
+            Designed & Developed by <a href="https://wa.me/201027448398" target="_blank" class="whatsapp-link">Eng Alyaa Mosad Ezz</a> اضغط للتواصل
+        </p>
+    </footer>
+</body>
+</html>
